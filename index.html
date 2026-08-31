@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NutriLife Argentina - Edición Pro Dark</title>
+    <style>
+        :root {
+            --bg-principal: #121816;
+            --card-bg: #1c2421;
+            --verde-acento: #00b894;
+            --verde-hover: #55efc4;
+            --texto-principal: #e0e6e4;
+            --texto-secundario: #a0b0a8;
+            --border-color: #2a3632;
+            --snack-color: #f39c12;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: var(--bg-principal);
+            color: var(--texto-principal);
+        }
+
+        header {
+            background-color: var(--card-bg);
+            padding: 15px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 2px solid var(--border-color);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            color: var(--verde-acento);
+        }
+
+        nav a {
+            color: var(--texto-principal);
+            text-decoration: none;
+            font-weight: 600;
+            margin-left: 15px;
+            transition: color 0.2s;
+        }
+
+        nav a:hover { color: var(--verde-hover); }
+
+        .btn-registro-nav {
+            background-color: var(--verde-acento);
+            color: #121816 !important;
+            padding: 8px 18px;
+            border-radius: 20px;
+            font-weight: bold;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 30px auto;
+            padding: 0 20px;
+        }
+
+        .hero {
+            background: linear-gradient(135deg, #1c2421 0%, #0d2922 100%);
+            border-radius: 15px;
+            padding: 35px;
+            text-align: center;
+            margin-bottom: 30px;
+            border: 1px solid var(--border-color);
+        }
+
+        .hero h1 { color: var(--verde-acento); margin-bottom: 10px; }
+        .hero p { color: var(--texto-secundario); font-style: italic; }
+
+        .card {
+            background-color: var(--card-bg);
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 30px;
+            border: 1px solid var(--border-color);
+        }
+
+        .header-rutinas {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 2px solid var(--border-color);
+            padding-bottom: 15px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        h2 { color: var(--verde-acento); margin: 0; }
+
+        .btn-action {
+            background-color: var(--verde-acento);
+            color: #121816;
+            border: none;
+            padding: 10px 18px;
+            border-radius: 20px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: transform 0.2s, background 0.2s;
+        }
+
+        .btn-action:hover {
+            background-color: var(--verde-hover);
+            transform: translateY(-2px);
+        }
+
+        .grid-galeria {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 20px;
+        }
+
+        .dia-card {
+            background: #161e1b;
+            border-radius: 12px;
+            overflow: hidden;
+            border: 1px solid var(--border-color);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .dia-card img {
+            width: 100%;
+            height: 160px;
+            object-fit: cover;
+        }
+
+        .dia-content {
+            padding: 18px;
+        }
+
+        .dia-card h3 {
+            margin-top: 0;
+            color: var(--verde-acento);
+            background: rgba(0, 184, 148, 0.1);
+            padding: 6px 12px;
+            border-radius: 5px;
+            display: inline-block;
+        }
+
+        .comida-item { margin-bottom: 10px; font-size: 14px; color: var(--texto-principal); }
+        .comida-tag { font-weight: bold; color: var(--verde-acento); }
+        .snack-tag { background-color: rgba(243, 156, 18, 0.2); padding: 2px 6px; border-radius: 4px; font-weight: bold; color: var(--snack-color); }
+
+        .chips-container {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-top: 10px;
+            margin-bottom: 15px;
+        }
+
+        .chip {
+            background: #161e1b;
+            border: 1px solid var(--border-color);
+            color: var(--texto-secundario);
+            padding: 6px 14px;
+            border-radius: 15px;
+            font-size: 13px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .chip:hover {
+            border-color: var(--verde-acento);
+            color: var(--verde-acento);
+        }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid var(--border-color);
+            background-color: #161e1b;
+            color: var(--texto-principal);
+            border-radius: 8px;
+            box-sizing: border-box;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: var(--verde-acento);
+        }
+
+        .btn-main {
+            background-color: var(--verde-acento);
+            color: #121816;
+            border: none;
+            padding: 12px 20px;
+            font-size: 16px;
+            font-weight: bold;
+            border-radius: 8px;
+            cursor: pointer;
+            width: 100%;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.7);
+            justify-content: center; align-items: center;
+            z-index: 1000;
+        }
+
+        .modal-content {
+            background: var(--card-bg);
+            padding: 30px;
+            border-radius: 15px;
+            max-width: 450px;
+            width: 90%;
+            position: relative;
+            border: 1px solid var(--border-color);
+        }
+
+        .close-btn { position: absolute; top: 15px; right: 20px; font-size: 20px; cursor: pointer; color: var(--texto-secundario); }
+
+        #lista-compras-box {
+            display: none;
+            margin-top: 20px;
+            padding: 15px;
+            background: #161e1b;
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">🥗 NutriLife AR</div>
+        <nav>
+            <a href="#inicio">Inicio</a>
+            <a href="#rutinas">Rutinas</a>
+            <a href="#ia-bot">NutriBot IA</a>
+            <a href="#" class="btn-registro-nav" onclick="abrirModal()">Mi Perfil</a>
+        </nav>
+    </header>
+
+    <div class="container">
+
+        <section id="inicio" class="hero">
+            <h1>Comer sano en Argentina es posible</h1>
+            <p>"Cuidar tu salud no es una restricción, es el mayor acto de amor propio. Transforma tus hábitos día a día con planes reales y sostenibles."</p>
+        </section>
+
+        <section id="rutinas" class="card">
+            <div class="header-rutinas">
+                <h2>Galería de Rutina Semanal</h2>
+                <div>
+                    <button class="btn-action" onclick="generarListaCompras()">🛒 Lista de Compras</button>
+                    <button class="btn-action" onclick="rotarSemana()">🔄 Nueva Rutina</button>
+                </div>
+            </div>
+            
+            <div id="lista-compras-box"></div>
+            <div class="grid-galeria" id="contenedor-rutinas" style="margin-top: 15px;"></div>
+        </section>
+
+        <section id="ia-bot" class="card">
+            <h2>🤖 NutriBot - Asistente Nutricional IA</h2>
+            <p style="color: var(--texto-secundario);">Escribí tu duda o seleccioná una de las preguntas frecuentes:</p>
+            
+            <div class="chips-container">
+                <div class="chip" onclick="usarChip(this)">¿Qué cena rápida preparo con 2 huevos?</div>
+                <div class="chip" onclick="usarChip(this)">Postre saludable en menos de 5 minutos</div>
+                <div class="chip" onclick="usarChip(this)">¿Cómo reemplazo la carne en el almuerzo?</div>
+            </div>
+
+            <div style="margin-bottom: 15px;">
+                <input type="text" id="prompt-ia" placeholder="Ej: Tengo tomates y pollo, ¿qué puedo cocinar?">
+            </div>
+            <button type="button" class="btn-main" id="btn-ia" onclick="consultarIAReal()">Consultar a la IA</button>
+            <div id="respuesta-ia" style="margin-top: 15px; background: #161e1b; padding: 15px; border-radius: 8px; display: none; border-left: 4px solid var(--verde-acento); line-height: 1.5;"></div>
+        </section>
+
+    </div>
+
+    <div id="modal-registro" class="modal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="cerrarModal()">&times;</span>
+            <h2>Tu Perfil Personal</h2>
+            <p style="font-size: 13px; color: var(--texto-secundario);">Ingresá tus datos para personalizar las porciones de la IA.</p>
+            <form>
+                <div style="margin-bottom: 15px;">
+                    <label>Edad:</label>
+                    <input type="number" id="user-edad" placeholder="Ej: 30">
+                </div>
+                <div style="margin-bottom: 15px;">
+                    <label>Estatura (cm):</label>
+                    <input type="number" id="user-altura" placeholder="Ej: 172">
+                </div>
+                <div style="margin-bottom: 15px;">
+                    <label>Peso (kg):</label>
+                    <input type="number" id="user-peso" placeholder="Ej: 75">
+                </div>
+                <button type="button" class="btn-main" onclick="guardarPerfil()">Guardar Perfil</button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        const API_KEY = "AQ.Ab8RN6KwTZNtXWNrwNRa_q0BOyrD0aMdMg3p9Sx-czXrrIouSg";
+
+        const semanas = [
+            [
+                { dia: "Lunes", img: "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=500&q=80", des: "Mate/Café con leche + 2 tostadas integrales con queso magro.", snk1: "1 Manzana o Banana.", alm: "Milanesa de pollo al horno con puré de zapallo anco.", mer: "Yogur firme con 2 cdas de avena.", cena: "Tarta casera de espinaca con ensalada de tomate." },
+                { dia: "Martes", img: "https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=500&q=80", des: "Mate cocido + tostadas con mermelada y queso blanco.", snk1: "2 galletas de arroz.", alm: "Guiso saludable de lentejas con vegetales.", mer: "Infusión + 1 fruta de estación.", cena: "Omelette de 2 huevos con queso magro y ensalada." },
+                { dia: "Miércoles", img: "https://images.unsplash.com/photo-1540420773420-3366772f4999?w=500&q=80", des: "Café con leche + licuado de banana con agua o leche.", snk1: "Maní sin sal.", alm: "Bife a la plancha con ensalada de rúcula y choclo.", mer: "Té con limón + tostadas integrales.", cena: "Ensalada de atún, arroz integral y tomate." },
+                { dia: "Jueves", img: "https://images.unsplash.com/photo-1519708227418-c8fd9a32b7a2?w=500&q=80", des: "Infusión + 3 galletitas de agua con queso magro.", snk1: "1 Naranja.", alm: "Filete de merluza al horno con papas.", mer: "Yogur natural desnatado.", cena: "Salteado de pollo con zuchinis y cebolla." },
+                { dia: "Viernes", img: "https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=500&q=80", des: "Mate + 2 tostadas con huevo pasado por agua.", snk1: "1 Manzana roja.", alm: "Canelones de verdura con salsa fileto casera.", mer: "Café con leche + 2 vainillas.", cena: "Hamburguesas caseras de carne magra con ensalada." },
+                { dia: "Sábado", img: "https://images.unsplash.com/photo-1565958011703-44f9829ba187?w=500&q=80", des: "Té verde + pancake de avena y banana.", snk1: "1 turrón de maní.", alm: "Pollo al horno con ensalada de papa y huevo.", mer: "Mate con tostadas integrales.", cena: "Pizza casera de masa integral con queso magro." }
+            ]
+        ];
+
+        let semanaActualIndex = 0;
+
+        function renderizarRutina() {
+            const contenedor = document.getElementById('contenedor-rutinas');
+            contenedor.innerHTML = '';
+            semanas[semanaActualIndex].forEach(item => {
+                contenedor.innerHTML += `
+                    <div class="dia-card">
+                        <img src="${item.img}" alt="${item.dia}">
+                        <div class="dia-content">
+                            <h3>${item.dia}</h3>
+                            <div class="comida-item"><span class="comida-tag">☕ Desayuno:</span> ${item.des}</div>
+                            <div class="comida-item"><span class="snack-tag">🍎 Snack:</span> ${item.snk1}</div>
+                            <div class="comida-item"><span class="comida-tag">🍗 Almuerzo:</span> ${item.alm}</div>
+                            <div class="comida-item"><span class="snack-tag">🥨 Merienda:</span> ${item.mer}</div>
+                            <div class="comida-item"><span class="comida-tag">🥗 Cena:</span> ${item.cena}</div>
+                        </div>
+                    </div>
+                `;
+            });
+        }
+
+        function usarChip(elemento) {
+            document.getElementById('prompt-ia').value = elemento.innerText;
+        }
+
+        function generarListaCompras() {
+            const box = document.getElementById('lista-compras-box');
+            if (box.style.display === "block") {
+                box.style.display = "none";
+                return;
+            }
+            box.style.display = "block";
+            box.innerHTML = `
+                <h3 style="color: var(--verde-acento); margin-top:0;">🛒 Lista Resumida de Compras</h3>
+                <ul style="color: var(--texto-principal); font-size: 14px; line-height: 1.6;">
+                    <li><b>Proteínas:</b> Pollo, Carne magra, Merluza, Atún al natural, Huevos, Queso magro.</li>
+                    <li><b>Verduras & Frutas:</b> Espinaca, Zapallo anco, Tomates, Papas, Zuchini, Manzanas, Bananas, Naranjas.</li>
+                    <li><b>Almacén:</b> Avena, Arroz integral, Lentejas, Galletas integrales/arroz, Maní sin sal.</li>
+                </ul>
+            `;
+        }
+
+        function guardarPerfil() {
+            const edad = document.getElementById('user-edad').value;
+            const altura = document.getElementById('user-altura').value;
+            const peso = document.getElementById('user-peso').value;
+
+            localStorage.setItem('user_edad', edad);
+            localStorage.setItem('user_altura', altura);
+            localStorage.setItem('user_peso', peso);
+
+            cerrarModal();
+            alert("¡Perfil guardado correctamente en tu navegador!");
+        }
+
+        function cargarPerfil() {
+            if (localStorage.getItem('user_edad')) document.getElementById('user-edad').value = localStorage.getItem('user_edad');
+            if (localStorage.getItem('user_altura')) document.getElementById('user-altura').value = localStorage.getItem('user_altura');
+            if (localStorage.getItem('user_peso')) document.getElementById('user-peso').value = localStorage.getItem('user_peso');
+        }
+
+        async function consultarIAReal() {
+            const input = document.getElementById('prompt-ia').value.trim();
+            const respuestaDiv = document.getElementById('respuesta-ia');
+            const btn = document.getElementById('btn-ia');
+
+            if (!input) {
+                alert("Por favor, escribí una consulta.");
+                return;
+            }
+
+            const edad = document.getElementById('user-edad').value;
+            const peso = document.getElementById('user-peso').value;
+            const altura = document.getElementById('user-altura').value;
+            
+            let contextoUsuario = "";
+            if (edad || peso || altura) {
+                contextoUsuario = `El usuario tiene los siguientes datos: Edad: ${edad || 'no especificada'}, Peso: ${peso || 'no especificado'}kg, Altura: ${altura || 'no especificada'}cm. `;
+            }
+
+            respuestaDiv.style.display = "block";
+            respuestaDiv.innerHTML = "<b>NutriBot IA:</b> Pensando tu respuesta personalizada... ⏳";
+            btn.disabled = true;
+
+            const promptSistema = `${contextoUsuario}Sos un asistente nutricional experto argentino. Respondé de forma breve, amable y práctica a la siguiente consulta de nutrición, usando modismos argentinos si corresponde y recomendando ingredientes económicos y locales: "${input}"`;
+
+            try {
+                const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent?key=${API_KEY}`;
+                
+                const response = await fetch(url, {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({
+                        contents: [{ parts: [{ text: promptSistema }] }]
+                    })
+                });
+
+                const data = await response.json();
+                
+                if (data.candidates && data.candidates[0] && data.candidates[0].content) {
+                    let textoRespuesta = data.candidates[0].content.parts[0].text;
+                    textoRespuesta = textoRespuesta.replace(/\n/g, '<br>').replace(/\*\*(.*?)\*\*/g, '<b>$1</b>');
+                    respuestaDiv.innerHTML = `<b>NutriBot IA:</b><br><br>${textoRespuesta}`;
+                } else if (data.error) {
+                    respuestaDiv.innerHTML = `<b>Error de API (${data.error.code}):</b> ${data.error.message}`;
+                } else {
+                    respuestaDiv.innerHTML = "<b>Error:</b> No se recibió respuesta válida del modelo.";
+                }
+            } catch (error) {
+                console.error(error);
+                respuestaDiv.innerHTML = "<b>Error de red:</b> Verifica tu conexión a internet o los permisos de la clave API.";
+            } finally {
+                btn.disabled = false;
+            }
+        }
+
+        function abrirModal() { document.getElementById('modal-registro').style.display = 'flex'; }
+        function cerrarModal() { document.getElementById('modal-registro').style.display = 'none'; }
+        function rotarSemana() { renderizarRutina(); }
+
+        cargarPerfil();
+        renderizarRutina();
+    </script>
+</body>
+</html>
